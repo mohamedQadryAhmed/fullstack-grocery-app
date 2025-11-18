@@ -3,6 +3,7 @@ import 'dotenv/config';
 import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import connectDB from './config/db.js';
+import authRoute from './routes/authRoute.js';
 
 const app = express();
 await connectDB();
@@ -13,9 +14,8 @@ app.use(cors({ origin: allowedOrigins, credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
 
-app.get('/', (req, res) => {
-  res.json({ message: 'hello' });
-});
+// Routes
+app.use('/api/v1/auth', authRoute);
 
 const port = process.env.PORT || 3300;
 app.listen(port, () => {
