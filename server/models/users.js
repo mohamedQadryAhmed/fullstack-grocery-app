@@ -22,7 +22,7 @@ const userSchema = mongoose.Schema(
     password: {
       type: String,
       required: [true, 'Password is required.'],
-      min: 8,
+      min: [8, 'Password must be at least 8 characters long.'],
       select: false,
     },
     cartItems: {
@@ -37,6 +37,12 @@ userSchema.pre('save', async function (next) {
   this.password = await bcrypt.hash(this.password, 10);
 });
 
+userSchema.methods.comparePassword = async function (
+  enteredPassword,
+  password
+) {
+  return await bcrypt.compare(enteredPassword, password);
+};
 const User = mongoose.model('User', userSchema);
 
 export default User;
